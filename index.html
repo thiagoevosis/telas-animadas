@@ -28,6 +28,20 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #card span{font-size:min(7vh,11vw);font-weight:800;line-height:1.1}
 #card span em{font-style:normal;color:var(--k,#ff6fae)}
 @media (orientation:portrait){#card{left:50%;top:38%}}
+#trio{position:fixed;left:50%;top:47%;width:min(96vw,150vh);transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2vh;pointer-events:none;opacity:0;transition:opacity .35s}
+#trio.on{opacity:1}
+#trio>b{font-size:min(13vh,19vw);font-weight:800;line-height:1.1;color:var(--k,#ff6fae);background:#fff;border:6px solid var(--k,#ff6fae);border-radius:30px;padding:0 .4em;box-shadow:0 10px 0 rgba(58,29,92,.2)}
+#trio>b small{font-size:.6em;opacity:.75;margin-left:.08em}
+#trio>div{display:flex;gap:2.4vw;justify-content:center;width:100%}
+#trio u{text-decoration:none;flex:1;max-width:32%;background:#fff;border:6px solid var(--k,#ff6fae);border-radius:32px;box-shadow:0 10px 0 rgba(58,29,92,.2);display:grid;justify-items:center;padding:2.2vh 1vw 2.6vh;transform:scale(0) rotate(-8deg);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+#trio u.in{transform:scale(.88)}
+#trio u.hi{transform:scale(1.1)}
+#trio u i{font-style:normal;font-size:min(24vh,14vw);line-height:1.1}
+#trio u.hi i{animation:wig 1.8s ease-in-out infinite}
+#trio u span{font-size:min(6vh,4.4vw);font-weight:800;line-height:1.1;color:#3a1d5c}
+#trio u span em{font-style:normal;color:var(--k,#ff6fae)}
+#trio{grid-template-columns:100%}#trio>div{min-width:0}#trio u{min-width:0;overflow-wrap:anywhere}
+@media (orientation:portrait){#trio{top:46%}#trio>div{gap:1.6vw}#trio u{border-width:4px;border-radius:20px;padding:1.4vh .6vw 1.8vh}#trio u i{font-size:15vw}#trio u span{font-size:3.9vw}}
 
 #lyr{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 78px);transform:translate(-50%,20px);width:min(94vw,1150px);text-align:center;opacity:0;transition:.4s;pointer-events:none}
 #lyr.on{opacity:1;transform:translate(-50%,0)}
@@ -69,6 +83,7 @@ body.intro #bar{display:none}
 <canvas id="cv"></canvas>
 <div id="place"></div>
 <div id="card"><b id="cb"></b><i id="cp"></i><span id="cw"></span></div>
+<div id="trio"><b id="tb"></b><div id="tc"></div></div>
 <div id="lyr"><div id="l1"></div><div id="l2"></div></div>
 <div id="strip"></div>
 <div id="hint">Toque na tela para mostrar os botões</div>
@@ -108,7 +123,7 @@ const E=(x,y,rx,ry,a)=>{g.beginPath();g.ellipse(x,y,rx,ry,a||0,0,7);g.fill()};
 const shade=(c,k)=>k>0?mix(c,'#ffffff',k):mix(c,'#1a1030',-k);
 function ball(x,y,r,c){const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);gr.addColorStop(0,shade(c,.38));gr.addColorStop(.62,c);gr.addColorStop(1,shade(c,-.2));g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 function trunk(x,y,w,h){const gr=g.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,'#b07a55');gr.addColorStop(1,'#6a4026');g.fillStyle=gr;g.fillRect(x,y,w,h)}
-const SHW={tree:30,bigtree:50,bush:24,house:42,barn:50,shop:62,lamp:8,palm:22,umbrella:30,castle:34,cow:30,sheep:24,hay:16,fence:36,snowman:20,gift:14,atree:30,pumpkin:16,lolli:14,cane:10,icecream:12,cupcake:24,pine:30,rock:22,mushroom:12,windmill:16,sunflower:10,flower:6,chick:7};
+const SHW={tree:30,bigtree:50,bush:24,house:42,barn:50,shop:62,lamp:8,palm:22,umbrella:30,castle:34,cow:30,sheep:24,hay:16,fence:36,snowman:20,gift:14,atree:30,pumpkin:16,pine:30,rock:22,mushroom:12,windmill:16,sunflower:10,flower:6,chick:7};
 function pickW(r,tab){let s=0;for(const t of tab)s+=t[1];let x=r()*s;for(const t of tab)if((x-=t[1])<0)return t[0];return''}
 
 /* ---------- paisagens ---------- */
@@ -127,8 +142,6 @@ const B=[
   pop:{mid:[['atree',4],['',1]],near:[['atree',3],['pumpkin',2],['mushroom',1]],ground:[['leafpile',3],['grass',2],['pumpkin',1]]}},
  {id:'cidade',name:'Cidade',say:'Chegamos na cidade!',sky:['#7cc0f0','#ffe6cc'],far:'#b8c6dc',mid:'#a4b3c9',near:'#8fcc88',ground:'#9ba4ae',farA:.35,midA:.08,nearA:.08,groundA:.1,snow:0,night:0,
   pop:{mid:[['building',6]],near:[['shop',4],['lamp',2],['tree',1]],ground:[['dash',5],['',1]]}},
- {id:'doces',name:'Reino dos doces',say:'Hum, o reino dos doces!',sky:['#ffb8dc','#fff2fa'],far:'#d7b6ff',mid:'#ffc6e3',near:'#b9f0d9',ground:'#ffd8ee',farA:.6,midA:.7,nearA:.5,groundA:1,snow:0,night:0,
-  pop:{mid:[['lolli',3],['cupcake',1],['',1]],near:[['lolli',2],['cane',2],['icecream',2],['cupcake',1]],ground:[['gumdrop',4],['',2]]}},
  {id:'praia',name:'Praia',say:'Oba, a praia!',sky:['#4cc0f2','#fff3d1'],far:'#a9d8ec',mid:'#3fb8dc',near:'#f3d998',ground:'#ecc778',farA:.3,midA:0,nearA:.25,groundA:.5,snow:0,night:0,
   pop:{mid:[['boat',1],['wave',3],['',2]],near:[['palm',3],['umbrella',2],['',2]],ground:[['shell',2],['castle',.35],['',4]]}},
  {id:'arcoiris',name:'Terra do arco-íris',say:'Uau, um arco-íris!',sky:['#a9d9ff','#fdf3ff'],far:'#e3d6ff',mid:'#fbfbff',near:'#f1eaff',ground:'#ffffff',farA:.4,midA:.5,nearA:.4,groundA:.8,snow:0,night:0,
@@ -136,7 +149,7 @@ const B=[
  {id:'noite',name:'Noite estrelada',say:'Boa noite, estrelinhas!',sky:['#191b4d','#5a3f8f'],far:'#37356e',mid:'#2d4d5f',near:'#2a5948',ground:'#22493b',farA:.75,midA:.7,nearA:.6,groundA:1,snow:0,night:1,
   pop:{mid:[['tree',2],['pine',2],['',1]],near:[['tree',2],['mushroom',3],['bush',1]],ground:[['flower',4],['grass',3],['mushroom',1]]}},
 ];
-{const ORD=['campo','fazenda','montanha','inverno','floresta','outono','cidade','doces','arcoiris','praia','noite'];B.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
+{const ORD=['campo','fazenda','montanha','inverno','floresta','outono','cidade','arcoiris','praia','noite'];B.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
 const BL=5200,TZ=1500,SPEED=150;
 function bw(c){const i=Math.floor(c/BL),f=c-i*BL,N=B.length;return{a:((i%N)+N)%N,b:(((i+1)%N)+N)%N,t:sm((f-(BL-TZ))/TZ)}}
 const bnum=(c,k)=>{const w=bw(c);return lerp(B[w.a][k],B[w.b][k],w.t)};
@@ -238,14 +251,6 @@ const D={
  pumpkin(o){g.fillStyle='#ff8a1c';E(-8,-12,10,12);E(8,-12,10,12);g.fillStyle='#ff9f3a';E(0,-12,10,13);g.fillStyle='#4a8a2a';g.fillRect(-2,-29,4,7);
   if(o.r>.5){g.fillStyle='#7a3a0a';C(-4,-14,1.8);C(4,-14,1.8);g.strokeStyle='#7a3a0a';g.lineWidth=1.5;g.beginPath();g.arc(0,-10,4,.2*Math.PI,.8*Math.PI);g.stroke()}},
  leafpile(o){const c=['#ff8a3d','#e8572a','#ffc23a','#d9463e'];for(let i=0;i<6;i++){g.fillStyle=c[(o.seed+i)%4];E(-14+i*5.5,-3-(i%2)*4,6,3,(i-3)*.4)}},
- lolli(o){g.fillStyle='#fff';g.fillRect(-2,-70,4,71);ball(0,-86,18,['#ff5aa5','#7a5cff','#2ec4b6','#ff9f1c'][o.seed%4]);g.strokeStyle='#fff';g.lineWidth=3.5;g.beginPath();
-  for(let a=0;a<4*Math.PI;a+=.3){const r=a/(4*Math.PI)*16;g.lineTo(Math.cos(a+T*.8)*r,-86+Math.sin(a+T*.8)*r)}g.stroke()},
- cane(){g.lineCap='round';g.lineWidth=8;g.strokeStyle='#fff';g.beginPath();g.moveTo(0,1);g.lineTo(0,-58);g.arc(-10,-58,10,0,Math.PI,true);g.stroke();g.strokeStyle='#ff3b5c';g.setLineDash([7,7]);g.stroke();g.setLineDash([])},
- icecream(o){g.fillStyle='#e8a958';g.beginPath();g.moveTo(-12,-30);g.lineTo(12,-30);g.lineTo(0,1);g.closePath();g.fill();g.strokeStyle='rgba(150,90,30,.4)';g.lineWidth=1.5;g.beginPath();g.moveTo(-8,-26);g.lineTo(4,-8);g.moveTo(8,-26);g.lineTo(-4,-8);g.stroke();
-  const c=[['#ffb3d1','#a8f0d0'],['#fff1c9','#ffb3d1'],['#a8f0d0','#d4b8ff']][o.seed%3];ball(0,-36,13,c[0]);ball(0,-55,11,c[1]);g.fillStyle='#ff3b5c';C(2,-68,4)},
- cupcake(o){g.fillStyle='#ffd166';g.beginPath();g.moveTo(-22,-30);g.lineTo(22,-30);g.lineTo(16,1);g.lineTo(-16,1);g.closePath();g.fill();g.strokeStyle='rgba(200,120,40,.35)';g.lineWidth=2;for(let x=-15;x<=15;x+=7.5){g.beginPath();g.moveTo(x*1.2,-29);g.lineTo(x,0);g.stroke()}
-  g.fillStyle=['#ffb3d1','#cbb8ff','#a8f0d0'][o.seed%3];C(-14,-34,11);C(14,-34,11);C(0,-40,15);C(0,-54,10);g.fillStyle='#ff3b5c';C(0,-66,5);for(let i=0;i<6;i++){g.fillStyle=PET[i];g.fillRect(-12+i*5,-44+(i%2)*6,3,1.6)}},
- gumdrop(o){g.fillStyle=['#ff5aa5','#7a5cff','#2ec4b6','#ff9f1c','#ffd23f'][o.seed%5];g.beginPath();g.ellipse(0,1,10,13,0,Math.PI,0);g.fill();g.fillStyle='rgba(255,255,255,.6)';C(-3,-8,1.4);C(3,-5,1.2);C(0,-10,1)},
  balloon(o){g.translate(0,-180-o.r*80+Math.sin(T*.8+o.seed)*8);const c=['#ff5a5f','#ffd23f','#4d9bff','#2ec4b6','#ff7eb6'];for(let i=0;i<5;i++){g.fillStyle=c[(i+o.seed)%5];E(0,0,30-i*6,34)}
   g.strokeStyle='#7a5a3a';g.lineWidth=1.5;g.beginPath();g.moveTo(-20,24);g.lineTo(-8,44);g.moveTo(20,24);g.lineTo(8,44);g.stroke();g.fillStyle='#b07a4a';g.fillRect(-9,44,18,12)},
  minirain(){const c=['#ff5a5f','#ff9f1c','#ffd23f','#5cc46a','#4d9bff','#7a5cff'];g.lineWidth=5;for(let i=0;i<6;i++){g.strokeStyle=c[i];g.beginPath();g.arc(0,4,42-i*5,Math.PI,0);g.stroke()}g.fillStyle='#fff';C(-38,2,10);C(-30,4,8);C(38,2,10);C(30,4,8)},
@@ -332,7 +337,7 @@ function hearts(x,y){const sd=Math.random()<.5?-1:1;parts.push({x:x+sd*38*U,y:y+
 function startAct(k,mute){hero.act={k,t:0,n:0,v:0,mute}}
 function kissSfx(){const c=A.ctx,t=c.currentTime+.05,o=c.createOscillator(),n=c.createGain();o.type='sine';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1500,t+.13);
  n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(.16,t+.02);n.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(n);n.connect(A.bus);o.start(t);o.stop(t+.25);['E6','G6','C7'].forEach((q,i)=>A.bell(A.bus,F(q),t+.2+i*.08,.05))}
-const WXT=[['inverno','snow',70],['outono','leaves',12],['doces','sprinkles',28],['arcoiris','sparkle',14]];
+const WXT=[['inverno','snow',70],['outono','leaves',12],['arcoiris','sparkle',14]];
 function weather(dt){
  for(const[id,k,rate]of WXT){const w=wgt(id);if(w<.02)continue;let n=rate*w*dt;while(n>0){if(n>=1||Math.random()<n){const sp=k==='sparkle';
    WX.push({k,x:Math.random()*(W+200*U),y:sp?Math.random()*H*.8:-12*U,vx:-(20+Math.random()*40)*U,vy:sp?-8*U:(k==='snow'?35+Math.random()*45:k==='leaves'?40+Math.random()*30:70+Math.random()*40)*U,p:Math.random()*7,l:sp?2+Math.random()*2:99,r:(k==='snow'?2+Math.random()*3.5:k==='leaves'?6+Math.random()*4:k==='sprinkles'?4:5+Math.random()*5)*U,c:k==='leaves'?['#ff8a3d','#e8572a','#ffc23a','#d9463e'][(Math.random()*4)|0]:PET[(Math.random()*7)|0]})}n--}}
@@ -376,7 +381,9 @@ function frame(now){
  // Lili e as amigas
  hero.hop=Math.max(0,hero.hop-dt*3.5);
  let hx=Math.max(W*.3,Math.min(W*.42,330*U))+Math.sin(T*.45)*W*.04,hy=H*.42+Math.sin(T*1.2)*H*.05+Math.sin(T*.37)*H*.04-Math.sin(hero.hop*Math.PI)*26*U,hs=1.35,ht=Math.cos(T*1.2)*.12,ks=false,fl=13+hero.hop*14;
- if(!hero.act&&started&&T>hero.next)startAct(song||$('card').classList.contains('on')?'giro':Math.random()<.65?'beijo':'giro');
+ // while the letter cards are up she flies to the top corner so they do not cover her
+ hero.up=(hero.up||0)+(($('trio').classList.contains('on')?1:0)-(hero.up||0))*Math.min(1,dt*2.5);hx+=(Math.min(W*.13,170*U)-hx)*hero.up;hy+=(H*.2-hy)*hero.up;
+ if(!hero.act&&started&&T>hero.next)startAct(song||cardOn()?'giro':Math.random()<.65?'beijo':'giro');
  const ac=hero.act;
  if(ac){ac.t+=dt;
   if(ac.k==='beijo'){const e=ac.t<1.1?sm(ac.t/1.1):ac.t>4.6?1-sm((ac.t-4.6)/1.1):1,big=Math.min(3.4,W*.7/(100*U));
@@ -451,8 +458,15 @@ const V={v:null,on:true,
 
 /* ---------- músicas ---------- */
 const NAME={A:'á',B:'bê',C:'cê',D:'dê',E:'é',F:'éfi',G:'gê',H:'agá',I:'í',J:'jóta',K:'cá',L:'éle',M:'ême',N:'ene',O:'ó',P:'pê',Q:'quê',R:'érre',S:'ésse',T:'tê',U:'u',V:'vê',W:'dáblio',X:'xis',Y:'ípsilon',Z:'zê'};
-const ABC=[['A','Abelha','🐝'],['B','Borboleta','🦋'],['C','Cachorro','🐶'],['D','Dinossauro','🦕'],['E','Elefante','🐘'],['F','Foca','🦭'],['G','Gato','🐱'],['H','Hipopótamo','🦛'],['I','Iguana','🦎'],['J','Joaninha','🐞'],['K','Koala','🐨'],['L','Leão','🦁'],['M','Macaco','🐵'],
- ['N','Ninho','🪺'],['O','Ovelha','🐑'],['P','Pato','🦆'],['Q','Queijo','🧀'],['R','Rato','🐭'],['S','Sapo','🐸'],['T','Tartaruga','🐢'],['U','Urso','🐻'],['V','Vaca','🐮'],['W','Waffle','🧇'],['X','Xícara','☕'],['Y','Yoga','🧘'],['Z','Zebra','🦓']];
+const ABC=[['A',[['Abelha','🐝'],['Arara','🦜'],['Abacaxi','🍍']]],['B',[['Borboleta','🦋'],['Baleia','🐳'],['Bola','⚽']]],['C',[['Cachorro','🐶'],['Cavalo','🐴'],['Coelho','🐰']]],
+ ['D',[['Dinossauro','🦕'],['Dragão','🐉'],['Dado','🎲']]],['E',[['Elefante','🐘'],['Estrela','⭐'],['Esquilo','🐿️']]],['F',[['Formiga','🐜'],['Foca','🦭'],['Flor','🌸']]],
+ ['G',[['Gato','🐱'],['Galinha','🐔'],['Girafa','🦒']]],['H',[['Hipopótamo','🦛'],['Helicóptero','🚁'],['Hamster','🐹']]],['I',[['Ioiô','🪀'],['Ilha','🏝️'],['Igreja','⛪']]],
+ ['J',[['Jacaré','🐊'],['Joaninha','🐞'],['Janela','🪟']]],['K',[['Koala','🐨'],['Kiwi','🥝'],['Karatê','🥋']]],['L',[['Leão','🦁'],['Lua','🌙'],['Lobo','🐺']]],
+ ['M',[['Macaco','🐵'],['Maçã','🍎'],['Minhoca','🪱']]],['N',[['Nuvem','☁️'],['Navio','🚢'],['Nariz','👃']]],['O',[['Ovelha','🐑'],['Ovo','🥚'],['Onça','🐆']]],
+ ['P',[['Pato','🦆'],['Peixe','🐟'],['Porco','🐷']]],['Q',[['Queijo','🧀'],['Quebra-cabeça','🧩'],['Quadro','🖼️']]],['R',[['Rato','🐭'],['Raposa','🦊'],['Relógio','⏰']]],
+ ['S',[['Sapo','🐸'],['Sol','☀️'],['Sapato','👟']]],['T',[['Tartaruga','🐢'],['Tigre','🐯'],['Tubarão','🦈']]],['U',[['Urso','🐻'],['Uva','🍇'],['Unicórnio','🦄']]],
+ ['V',[['Vaca','🐮'],['Violão','🎸'],['Vassoura','🧹']]],['W',[['Windsurf','🏄'],['Wi-fi','📶'],['Walkie-talkie','📻']]],['X',[['Xícara','☕'],['Xadrez','♟️'],['Xampu','🧴']]],
+ ['Y',[['Yorkshire','🐕'],['Yakisoba','🍜'],['Yoga','🧘']]],['Z',[['Zebra','🦓'],['Zero','0️⃣'],['Zabumba','🪘']]]];
 const NUMW=['um','dois','três','quatro','cinco','seis','sete','oito','nove','dez'];
 const KC=['#ff6fae','#ff9f1c','#7a5cff','#1fb2a6','#4d9bff','#ff5a5f','#d9a400'];
 const ln=(m,w,ch,say)=>({m:m.split(',').map(x=>{const[n,b]=x.trim().split(' ');return[n,+b]}),w:w.split(' '),ch:ch.split(' '),say:say?say.split('|'):[]});
@@ -468,7 +482,7 @@ const DN=[ln('A4 2,F4 1,A4 2,F4 1,G4 1,A4 1,Bb4 1,A4 2,G4 1','Dor- me, dor- me, 
 const SONGS=[
  {title:'Borboleta colorida',bpm:112,audio:'musicas/borboleta-colorida.mp3',at:[[7.2, 9.8, "Borboleta colorida"], [10.0, 12.6, "Voa, voa no jardim"], [13.0, 15.8, "Pousa numa flor bonita"], [16.0, 20.5, "E vem dançar pra mim"], [21.0, 24.6, "Bate as asas devagar"], [25.0, 28.0, "Dança, dança pelo ar"], [28.3, 30.8, "Bebe o mel do girassol"], [31.0, 35.0, "Vem comigo brincar"], [38.0, 41.6, "Borboleta colorida"], [42.0, 44.6, "Voa, voa no jardim"], [45.0, 47.8, "Pousa numa flor bonita"], [48.0, 53.5, "E vem dançar pra mim"], [69.4, 72.4, "Lá lá lá, borboletinha"], [72.6, 78.0, "Lá lá lá, vem dançar pra mim"]],lines:[ln(M1,'Bor- bo- le- ta co- lo- ri- da','C G'),ln(M2,'vo- a, vo- a no jar- dim','C G'),ln(M3,'pou- sa nu- ma flor bo- ni- ta','F C'),ln(M4,'e vem dan- çar pra mim','G C'),
   ln(M1,'Ba- te as a- sas de- va- gar','C G'),ln(M2,'dan- ça, dan- ça pe- lo ar','C G'),ln(M3,'be- be o mel do gi- ras- sol','F C'),ln(M4,'vem co- mi- go brin- car','G C')]},
- {title:'ABC dos bichinhos',bpm:92,abc:1,audio:'musicas/abc-dos-bichinhos.mp3',at:[[10.0, 15.0, "Vem cantar comigo, borboletinha!"], [15.1, 18.2, "A de abelha, zum, zum, zum"], [18.2, 23.3, "B de borboleta, voa assim"], [23.5, 30.5, "C de cachorro, au, au, au"], [35.4, 42.8, "D de dinossauro, grandão assim"], [43.0, 47.9, "E de elefante, tromba pra cima"], [48.1, 52.7, "F de foca, bate palminha"], [52.9, 56.4, "G de gato, miau, miau"], [62.2, 69.1, "H de hipopótamo, nada no lago"], [69.3, 75.2, "I de iguana, verdinha ao sol"], [75.4, 82.0, "J de joaninha, de pintinha preta"], [82.2, 88.5, "K de koala, abraça a árvore"], [88.7, 92.8, "L de leão, faz roar"], [93.0, 95.7, "M de macaco, pula, pula"], [95.9, 100.2, "N de ninho do passarinho"], [104.0, 109.3, "O de ovelha, mé, mé, mé"], [109.5, 112.5, "P de pato, quá, quá, quá"], [112.6, 115.6, "Q de queijo do ratinho"], [115.8, 120.6, "R de rato, rói, rói, rói"], [128.4, 133.9, "S de sapo, pula no lago"], [134.3, 138.6, "T de tartaruga, devagarinho"], [138.8, 144.4, "U de urso, abraço quentinho"], [144.6, 149.9, "V de vaca, muuu, muuu"], [150.1, 156.2, "W de waffle, docinho bom"], [156.9, 161.1, "X de xícara, chá com bolinho"], [161.3, 164.1, "Y de yoga, estica assim"], [164.3, 167.5, "Z de zebra, listradinha"], [167.7, 170.6, "Agora eu sei, agora eu sei"], [170.8, 175.0, "o ABC dos bichinhos!"]],lines:[ln('G4 1,B4 1,D5 1,B4 1,C5 1,A4 1,F#4 2','A B C D E F G','G D'),ln('G4 1,B4 1,D5 1,G5 1,E5 1,C5 1,A4 2','H I J K L M N','G Am'),
+ {title:'ABC dos bichinhos',bpm:80,abc:1,audio:'musicas/abc-dos-bichinhos.mp3',at:[[0.1, 3.1, "Vem cantar comigo, borboletinha!"], [3.2, 8.7, "A de abelha, zum, zum, zum"], [8.8, 14.8, "B de borboleta, voa assim"], [14.9, 20.8, "C de cachorro, au, au, au"], [20.9, 26.7, "D de dinossauro, grandão assim"], [26.8, 33.3, "E de elefante, tromba pra cima"], [33.4, 39.3, "F de formiga, trabalhadeira"], [39.4, 45.1, "G de gato, miau, miau"], [45.2, 50.9, "H de hipopótamo, nada no lago"], [51.0, 54.9, "I de ioiô, sobe e desce"], [55.0, 62.7, "J de jacaré, nhac, nhac, nhac"], [62.8, 68.6, "K de koala, abraça a árvore"], [68.7, 74.8, "L de leão, faz roar"], [74.9, 80.4, "M de macaco, pula, pula"], [80.5, 87.1, "N de nuvem, branquinha no céu"], [87.2, 93.1, "O de ovelha, mé, mé, mé"], [93.2, 99.5, "P de pato, quá, quá, quá"], [99.6, 105.1, "Q de queijo do ratinho"], [105.2, 111.5, "R de rato, rói, rói, rói"], [111.6, 117.4, "S de sapo, pula no lago"], [117.5, 123.2, "T de tartaruga, devagarinho"], [123.3, 129.7, "U de urso, abraço quentinho"], [129.8, 134.9, "V de vaca, muuu, muuu"], [135.0, 140.9, "W de windsurf, desliza no mar"], [141.0, 146.7, "X de xícara, chá quentinho"], [146.8, 152.7, "Y de yorkshire, cachorrinho"], [152.8, 159.1, "Z de zebra, listradinha"], [159.2, 161.9, "Agora eu sei, agora eu sei"], [162.0, 164.5, "o ABC dos bichinhos!"]],lines:[ln('G4 1,B4 1,D5 1,B4 1,C5 1,A4 1,F#4 2','A B C D E F G','G D'),ln('G4 1,B4 1,D5 1,G5 1,E5 1,C5 1,A4 2','H I J K L M N','G Am'),
   ln('B4 1,B4 1,A4 1,G4 1,A4 1,B4 1,A4 2','O P Q R S T U','G D'),ln('G4 1,B4 1,D5 1,E5 1,D5 3,R 1','V W X Y Z','G G'),
   ln('E5 1,D5 1,C5 1,A4 1,B4 1,G4 2,R 1','Já sei o A, B, C!','C G'),ln('A4 1,A4 1,B4 .5,C5 .5,D5 1,B4 1,G4 2,R 1','Can- ta co- mi- go vo- cê!','D G')]},
  {title:'Contando borboletas',bpm:100,count:1,audio:'musicas/contando-borboletas.mp3',at:[[11.0, 14.9, "Um, dois, três, quatro, cinco"], [15.1, 19.6, "Borboletas a voar"], [19.9, 24.6, "Seis, sete, oito, nove, dez"], [24.9, 28.6, "Dançando no meu jardim"], [29.2, 33.0, "Conta comigo devagarinho"], [33.4, 37.6, "Cada uma vem pousar"], [38.4, 42.2, "Um, dois, três, quatro, cinco"], [42.4, 47.0, "Seis, sete, oito, nove, dez"], [47.4, 52.1, "Um, dois, três, quatro, cinco"], [52.4, 56.4, "Borboletas a voar"], [56.7, 61.4, "Seis, sete, oito, nove, dez"], [61.7, 64.8, "Dançando no meu jardim"], [84.7, 88.6, "Um, dois, três, quatro, cinco"], [88.8, 92.8, "Borboletas a voar"], [93.0, 98.2, "Seis, sete, oito, nove, dez"], [98.7, 101.6, "Dançando no meu jardim"], [102.3, 107.0, "Dez borboletas no jardim"], [107.7, 115.0, "Dançando só pra mim!"]],lines:[...CN,...CN]},
@@ -522,9 +536,15 @@ let placeT=0;
 function place(t){const p=$('place');p.textContent=t;p.classList.add('on');clearTimeout(placeT);placeT=setTimeout(()=>p.classList.remove('on'),3400)}
 function card(big,pic,word,k,many){const c=$('card');c.style.setProperty('--k',k);$('cb').innerHTML=big;$('cp').textContent=pic;$('cp').className=many?'many':'';$('cw').innerHTML=word;
  c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}
-const hideCard=()=>$('card').classList.remove('on');
-function showLetter(i,voice,quiet){const[L,w,e]=ABC[i];card(`${L}<small>${L.toLowerCase()}</small>`,e,`<em>${w[0]}</em>${w.slice(1)}`,KC[i%7]);!quiet&&A.ctx&&A.bell(A.bus,F(['C5','D5','E5','G5','A5','C6'][i%6]),A.ctx.currentTime,.08);
- if(voice)V.say(`${NAME[L]}! ... ${NAME[L]} de ${w.toLowerCase()}!`,.8)}
+const hideCard=()=>{$('card').classList.remove('on');$('trio').classList.remove('on')};
+const cardOn=()=>$('card').classList.contains('on')||$('trio').classList.contains('on');
+// n cards visible, card hi grown (the one being said); in a song all three show with the sung one grown
+function trio(i,n,hi){const[L,ws]=ABC[i],t=$('trio'),tc=$('tc');$('card').classList.remove('on');
+ if(t.dataset.i!=String(i)){t.dataset.i=i;t.style.setProperty('--k',KC[i%7]);$('tb').innerHTML=`${L}<small>${L.toLowerCase()}</small>`;
+  tc.textContent='';ws.forEach(([w,e])=>{const u=document.createElement('u');u.innerHTML=`<i>${e}</i><span><em>${w[0]}</em>${w.slice(1)}</span>`;tc.append(u)})}
+ [...tc.children].forEach((u,j)=>u.className=j===hi?'hi':j<n?'in':'');t.classList.add('on')}
+function showLetter(i,voice,quiet){trio(i,voice?0:3,voice?-1:0);!quiet&&A.ctx&&A.bell(A.bus,F(['C5','D5','E5','G5','A5','C6'][i%6]),A.ctx.currentTime,.08);
+ if(voice)V.say(`${NAME[ABC[i][0]]}!`,.8)}
 function showNum(n,voice){const w=NUMW[n-1],ph=n===1?'Uma borboleta':n===2?'Duas borboletas':w+' borboletas';card(String(n),'🦋'.repeat(n),w,KC[(n-1)%7],n>2);
  if(voice){V.say(`${w[0].toUpperCase()+w.slice(1)}! ${ph}!`,.9);A.ctx&&[0,1,2].forEach(j=>A.bell(A.bus,F(['C5','E5','G5'][j]),A.ctx.currentTime+j*.09,.07))}}
 function strip(kind,i){const s=$('strip');s.textContent='';if(!kind)return;const items=kind==='abc'?ABC.map(a=>a[0]):NUMW.map((_,j)=>String(j+1));
@@ -537,6 +557,7 @@ function songThen(i,done){BG.stop();const S=SONGS[i];place('♪ '+S.title);V.say
 function setMode(m){
  timers.forEach(clearTimeout);timers=[];stopSong();hideCard();strip('');setFriends(0);mode=m;
  document.querySelectorAll('#bar [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ $('trio').dataset.i='';
  if(m==='passeio'){BG.start(1);place(B[curB].name)}
  if(m==='musicas')nextSong(0);
  if(m==='abc')abcLoop();
@@ -544,8 +565,9 @@ function setMode(m){
 }
 function nextSong(i){songThen(i,()=>{hideCard();setFriends(0);after(1800,()=>nextSong((i+1)%SONGS.length))})}
 function abcLoop(){songThen(1,()=>{hideCard();after(1500,()=>abcCards(0))})}
-function abcCards(i){BG.start(.55);strip('abc',i);showLetter(i,true);
- after(7800,()=>{if(i<25)abcCards(i+1);else{hideCard();strip('');V.say('Muito bem! Você conhece todas as letras!');after(4500,abcLoop)}})}
+function abcCards(i){BG.start(.55);strip('abc',i);showLetter(i,true);const L=ABC[i][0];
+ ABC[i][1].forEach(([w],j)=>after(1700+j*3000,()=>{trio(i,j+1,j);A.ctx&&A.bell(A.bus,F(['E5','G5','C6'][j]),A.ctx.currentTime,.06);V.say(`${NAME[L]} de ${w.toLowerCase()}!`,.8)}));
+ after(11200,()=>{if(i<25)abcCards(i+1);else{hideCard();strip('');V.say('Muito bem! Você conhece todas as letras!');after(4500,abcLoop)}})}
 function numLoop(){setFriends(0);songThen(2,()=>{hideCard();setFriends(0);after(3500,()=>numCards(1))})}
 function numCards(n){BG.start(.55);strip('n123',n-1);showNum(n,true);setFriends(n);
  after(6000,()=>{if(n<10)numCards(n+1);else{V.say('Muito bem! Agora vamos cantar de novo!');after(3000,()=>{setFriends(0);hideCard();strip('');after(3000,numLoop)})}})}

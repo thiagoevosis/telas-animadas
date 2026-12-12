@@ -1,16 +1,16 @@
 {
  "amostras": [
   {
-   "id": "gen-1797036269-cLGnMz5rjSAxw6L4MGIb",
+   "id": "gen-1797038571-ODkv6Epccy3j0pjkYqQF",
    "object": "chat.completion.chunk",
-   "created": 1797036269,
+   "created": 1797038571,
    "model": "google/lyria-3-pro-preview",
    "provider": "Google AI Studio",
    "choices": [
     {
      "index": 0,
      "delta": {
-      "content": "<916 chars>",
+      "content": "<1038 chars>",
       "role": "assistant"
      },
      "finish_reason": null,
@@ -19,9 +19,9 @@
    ]
   },
   {
-   "id": "gen-1797036269-cLGnMz5rjSAxw6L4MGIb",
+   "id": "gen-1797038571-ODkv6Epccy3j0pjkYqQF",
    "object": "chat.completion.chunk",
-   "created": 1797036269,
+   "created": 1797038571,
    "model": "google/lyria-3-pro-preview",
    "provider": "Google AI Studio",
    "choices": [
@@ -31,7 +31,7 @@
       "content": "",
       "role": "assistant",
       "audio": {
-       "data": "<5826680 chars>"
+       "data": "<5281660 chars>"
       }
      },
      "finish_reason": null,
@@ -40,9 +40,9 @@
    ]
   },
   {
-   "id": "gen-1797036269-cLGnMz5rjSAxw6L4MGIb",
+   "id": "gen-1797038571-ODkv6Epccy3j0pjkYqQF",
    "object": "chat.completion.chunk",
-   "created": 1797036269,
+   "created": 1797038571,
    "model": "google/lyria-3-pro-preview",
    "provider": "Google AI Studio",
    "choices": [
@@ -58,9 +58,9 @@
    ]
   },
   {
-   "id": "gen-1797036269-cLGnMz5rjSAxw6L4MGIb",
+   "id": "gen-1797038571-ODkv6Epccy3j0pjkYqQF",
    "object": "chat.completion.chunk",
-   "created": 1797036269,
+   "created": 1797038571,
    "model": "google/lyria-3-pro-preview",
    "provider": "Google AI Studio",
    "service_tier": "default",
@@ -76,9 +76,9 @@
     }
    ],
    "usage": {
-    "prompt_tokens": 449,
-    "completion_tokens": 243,
-    "total_tokens": 692,
+    "prompt_tokens": 489,
+    "completion_tokens": 274,
+    "total_tokens": 763,
     "cost": 0.08,
     "is_byok": false,
     "prompt_tokens_details": {
@@ -95,10 +95,10 @@
     "completion_tokens_details": {
      "reasoning_tokens": 0,
      "image_tokens": 0,
-     "audio_tokens": 243
+     "audio_tokens": 274
     }
    }
   }
  ],
- "texto": "[[A0]]\n[:] Vem cantar comigo, borboletinha!\n[[B1]]\n[:] A de abelha, zum, zum, zum\n[:] B de borboleta, voa assim\n[:] C de cachorro, au, au, au\n[:] D de dinossauro, grandão assim\n[:] E de elefante, tromba pra cima\n[:] F de foca, bate palminha\n[:] G de gato, miau, miau\n[[B2]]\n[:] H de hipopótamo, nada no lago\n[:] I de iguana, verdinha ao sol\n[:] J de joaninha, de pintinha preta\n[:] K de koala, abraça a árvore\n[:] L de leão, faz roar\n[:] M de macaco, pula, pula\n[:] N de ninho do passarinho\n[[B3]]\n[:] O de ovelha, mé, mé, mé\n[:] P de pato, quá, quá, quá\n[:] Q de queijo do ratinho\n[:] R de rato, rói, rói, rói\n[:] S de sapo, pula no lago\n[:] T de tartaruga, devagarinho\n[:] U de urso, abraço quentinho\n[[B4]]\n[:] V de vaca, muuu, muuu\n[:] W de waffle, docinho bom\n[:] X de xícara, chá com bolinho\n[:] Y de yoga, estica assim\n[:] Z de zebra, listradinha\n[[C5]]\n[:] Agora eu sei, agora eu sei\n[:] O ABC dos bichinhos!"
+ "texto": "[[A0]]\n[0.0:] Vem cantar comigo, borboletinha!\n[[B1]]\n[3.0:] A de abelha, zum, zum, zum\n[9.0:] B de borboleta, voa assim\n[15.0:] C de cachorro, au, au, au\n[21.0:] D de dinossauro, grandão assim\n[27.0:] E de elefante, tromba pra cima\n[33.0:] F de formiga, trabalhadeira\n[39.0:] G de gato, miau, miau\n[[B2]]\n[45.0:] H de hipopótamo, nada no lago\n[51.0:] I de ioiô, sobe e desce\n[57.0:] J de jacaré, nhac, nhac, nhac\n[63.0:] K de koala, abraça a árvore\n[69.0:] L de leão, faz roar\n[75.0:] M de macaco, pula, pula\n[81.0:] N de nuvem, branquinha no céu\n[[B3]]\n[87.0:] O de ovelha, mé, mé, mé\n[93.0:] P de pato, quá, quá, quá\n[99.0:] Q de queijo do ratinho\n[105.0:] R de rato, rói, rói, rói\n[111.0:] S de sapo, pula no lago\n[117.0:] T de tartaruga, devagarinho\n[123.0:] U de urso, abraço quentinho\n[[B4]]\n[129.0:] V de vaca, muuu, muuu\n[135.0:] W de windsurf, desliza no mar\n[141.0:] X de xícara, chá quentinho\n[147.0:] Y de yorkshire, cachorrinho\n[153.0:] Z de zebra, listradinha\n[[C5]]\n[159.0:] Agora eu sei, agora eu sei o ABC dos bichinhos!"
 }

@@ -1,8 +1,8 @@
 Crie uma música infantil brasileira, cantada em português do Brasil, para uma menina de 2 a 4 anos aprender o alfabeto cantando junto.
 
-Estilo: canção infantil calma e alegre, de desenho animado, MUITO DEVAGAR. Andamento 72 BPM, tom de Dó maior, compasso 4/4. Instrumentos: caixinha de música, glockenspiel, ukulele e piano suave. Nada assustador, sem bateria.
+Estilo: canção infantil calma e alegre, de desenho animado, MUITO DEVAGAR. Andamento 80 BPM, tom de Dó maior, compasso 4/4. Instrumentos: caixinha de música, glockenspiel, ukulele e piano suave. Nada assustador, sem bateria.
 
-Voz: uma voz feminina doce e carinhosa, com jeito de criança, cantando bem devagar e com a pronúncia muito clara. Cada verso tem uma letra e um bichinho. Depois de cada verso faça uma pausa curta (um compasso só de instrumento) para a criança repetir. Cante o nome da letra em português do Brasil (á, bê, cê, dê, é, éfe, gê, agá, i, jota, cá, éle, ême, ene, ó, pê, quê, érre, ésse, tê, u, vê, dáblio, xis, ípsilon, zê), nunca em inglês. Cante exatamente a letra abaixo, sem pular nenhum verso.
+Voz: uma voz feminina doce e carinhosa, com jeito de criança, cantando bem devagar e com a pronúncia muito clara. Cada verso tem uma letra e um bichinho. Cante um verso a cada dois compassos, com um respiro curto entre os versos, sem pausas longas. A introdução instrumental tem no máximo 4 segundos. A música inteira dura no máximo 2 minutos e 45 segundos e termina completa, com o verso final cantado. Cante o nome da letra em português do Brasil (á, bê, cê, dê, é, éfe, gê, agá, i, jota, cá, éle, ême, ene, ó, pê, quê, érre, ésse, tê, u, vê, dáblio, xis, ípsilon, zê), nunca em inglês. Cante exatamente a letra abaixo, sem pular nenhum verso.
 
 Letra:
 
@@ -15,17 +15,17 @@ B de borboleta, voa assim
 C de cachorro, au, au, au
 D de dinossauro, grandão assim
 E de elefante, tromba pra cima
-F de foca, bate palminha
+F de formiga, trabalhadeira
 G de gato, miau, miau
 
 [Verso 2]
 H de hipopótamo, nada no lago
-I de iguana, verdinha ao sol
-J de joaninha, de pintinha preta
+I de ioiô, sobe e desce
+J de jacaré, nhac, nhac, nhac
 K de koala, abraça a árvore
 L de leão, faz roar
 M de macaco, pula, pula
-N de ninho do passarinho
+N de nuvem, branquinha no céu
 
 [Verso 3]
 O de ovelha, mé, mé, mé
@@ -38,9 +38,9 @@ U de urso, abraço quentinho
 
 [Verso 4]
 V de vaca, muuu, muuu
-W de waffle, docinho bom
-X de xícara, chá com bolinho
-Y de yoga, estica assim
+W de windsurf, desliza no mar
+X de xícara, chá quentinho
+Y de yorkshire, cachorrinho
 Z de zebra, listradinha
 
 [Final]

@@ -1,11 +1,11 @@
 # Telas Animadas
 
-Site com um passeio sem fim da borboletinha Lili. O cenário se gera sozinho (campo florido → fazendinha → montanhas → terra da neve → floresta → bosque do outono → cidade → reino dos doces → terra do arco-íris → praia → noite estrelada → de novo), em camadas como um jogo de corrida. De vez em quando a Lili vem para a frente, cresce e manda um beijinho; tocar nela também faz isso.
+Site com um passeio sem fim da borboletinha Lili. O cenário se gera sozinho (campo florido → fazendinha → montanhas → terra da neve → floresta → bosque do outono → cidade → terra do arco-íris → praia → noite estrelada → de novo), em camadas como um jogo de corrida. De vez em quando a Lili vem para a frente, cresce e manda um beijinho; tocar nela também faz isso.
 
 Modos (botões embaixo, ou teclas 1–4):
 - **Passeio**: só a viagem, com música de caixinha gerada na hora.
 - **Músicas**: quatro músicas originais com a letra na tela (karaokê).
-- **ABC**: a música "ABC dos bichinhos" (devagar, um bichinho por verso, com o cartão grande) e depois as letras uma a uma, com pausa e voz.
+- **ABC**: a música "ABC dos bichinhos" (um bichinho conhecido por verso) e depois as letras uma a uma: a Lili fala a letra e mostra 3 cartões (bichinhos e coisas do dia a dia), um de cada vez, com pausa. Sem doces, de propósito.
 - **1 2 3**: a música de contar e depois de 1 a 10, com as borboletas chegando.
 
 Para gravar a tela: "Tela cheia" (F) e "Esconder botões" (H). Um toque na tela traz os botões de volta. M liga e desliga o som.

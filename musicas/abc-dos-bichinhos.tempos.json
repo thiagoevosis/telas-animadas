@@ -1,147 +1,147 @@
 [
  {
-  "t": 10.0,
-  "f": 15.0,
+  "t": 0.1,
+  "f": 3.1,
   "l": "Vem cantar comigo, borboletinha!"
  },
  {
-  "t": 15.1,
-  "f": 18.2,
+  "t": 3.2,
+  "f": 8.7,
   "l": "A de abelha, zum, zum, zum"
  },
  {
-  "t": 18.2,
-  "f": 23.3,
+  "t": 8.8,
+  "f": 14.8,
   "l": "B de borboleta, voa assim"
  },
  {
-  "t": 23.5,
-  "f": 30.5,
+  "t": 14.9,
+  "f": 20.8,
   "l": "C de cachorro, au, au, au"
  },
  {
-  "t": 35.4,
-  "f": 42.8,
+  "t": 20.9,
+  "f": 26.7,
   "l": "D de dinossauro, grandão assim"
  },
  {
-  "t": 43.0,
-  "f": 47.9,
+  "t": 26.8,
+  "f": 33.3,
   "l": "E de elefante, tromba pra cima"
  },
  {
-  "t": 48.1,
-  "f": 52.7,
-  "l": "F de foca, bate palminha"
+  "t": 33.4,
+  "f": 39.3,
+  "l": "F de formiga, trabalhadeira"
  },
  {
-  "t": 52.9,
-  "f": 56.4,
+  "t": 39.4,
+  "f": 45.1,
   "l": "G de gato, miau, miau"
  },
  {
-  "t": 62.2,
-  "f": 69.1,
+  "t": 45.2,
+  "f": 50.9,
   "l": "H de hipopótamo, nada no lago"
  },
  {
-  "t": 69.3,
-  "f": 75.2,
-  "l": "I de iguana, verdinha ao sol"
+  "t": 51.0,
+  "f": 54.9,
+  "l": "I de ioiô, sobe e desce"
  },
  {
-  "t": 75.4,
-  "f": 82.0,
-  "l": "J de joaninha, de pintinha preta"
+  "t": 55.0,
+  "f": 62.7,
+  "l": "J de jacaré, nhac, nhac, nhac"
  },
  {
-  "t": 82.2,
-  "f": 88.5,
+  "t": 62.8,
+  "f": 68.6,
   "l": "K de koala, abraça a árvore"
  },
  {
-  "t": 88.7,
-  "f": 92.8,
+  "t": 68.7,
+  "f": 74.8,
   "l": "L de leão, faz roar"
  },
  {
-  "t": 93.0,
-  "f": 95.7,
+  "t": 74.9,
+  "f": 80.4,
   "l": "M de macaco, pula, pula"
  },
  {
-  "t": 95.9,
-  "f": 100.2,
-  "l": "N de ninho do passarinho"
+  "t": 80.5,
+  "f": 87.1,
+  "l": "N de nuvem, branquinha no céu"
  },
  {
-  "t": 104.0,
-  "f": 109.3,
+  "t": 87.2,
+  "f": 93.1,
   "l": "O de ovelha, mé, mé, mé"
  },
  {
-  "t": 109.5,
-  "f": 112.5,
+  "t": 93.2,
+  "f": 99.5,
   "l": "P de pato, quá, quá, quá"
  },
  {
-  "t": 112.6,
-  "f": 115.6,
+  "t": 99.6,
+  "f": 105.1,
   "l": "Q de queijo do ratinho"
  },
  {
-  "t": 115.8,
-  "f": 120.6,
+  "t": 105.2,
+  "f": 111.5,
   "l": "R de rato, rói, rói, rói"
  },
  {
-  "t": 128.4,
-  "f": 133.9,
+  "t": 111.6,
+  "f": 117.4,
   "l": "S de sapo, pula no lago"
  },
  {
-  "t": 134.3,
-  "f": 138.6,
+  "t": 117.5,
+  "f": 123.2,
   "l": "T de tartaruga, devagarinho"
  },
  {
-  "t": 138.8,
-  "f": 144.4,
+  "t": 123.3,
+  "f": 129.7,
   "l": "U de urso, abraço quentinho"
  },
  {
-  "t": 144.6,
-  "f": 149.9,
+  "t": 129.8,
+  "f": 134.9,
   "l": "V de vaca, muuu, muuu"
  },
  {
-  "t": 150.1,
-  "f": 156.2,
-  "l": "W de waffle, docinho bom"
+  "t": 135.0,
+  "f": 140.9,
+  "l": "W de windsurf, desliza no mar"
  },
  {
-  "t": 156.9,
-  "f": 161.1,
-  "l": "X de xícara, chá com bolinho"
+  "t": 141.0,
+  "f": 146.7,
+  "l": "X de xícara, chá quentinho"
  },
  {
-  "t": 161.3,
-  "f": 164.1,
-  "l": "Y de yoga, estica assim"
+  "t": 146.8,
+  "f": 152.7,
+  "l": "Y de yorkshire, cachorrinho"
  },
  {
-  "t": 164.3,
-  "f": 167.5,
+  "t": 152.8,
+  "f": 159.1,
   "l": "Z de zebra, listradinha"
  },
  {
-  "t": 167.7,
-  "f": 170.6,
+  "t": 159.2,
+  "f": 161.9,
   "l": "Agora eu sei, agora eu sei"
  },
  {
-  "t": 170.8,
-  "f": 175.0,
+  "t": 162.0,
+  "f": 164.5,
   "l": "o ABC dos bichinhos!"
  }
 ]
