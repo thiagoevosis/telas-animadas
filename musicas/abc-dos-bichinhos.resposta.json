@@ -1,0 +1,104 @@
+{
+ "amostras": [
+  {
+   "id": "gen-1797036269-cLGnMz5rjSAxw6L4MGIb",
+   "object": "chat.completion.chunk",
+   "created": 1797036269,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "<916 chars>",
+      "role": "assistant"
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797036269-cLGnMz5rjSAxw6L4MGIb",
+   "object": "chat.completion.chunk",
+   "created": 1797036269,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant",
+      "audio": {
+       "data": "<5826680 chars>"
+      }
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797036269-cLGnMz5rjSAxw6L4MGIb",
+   "object": "chat.completion.chunk",
+   "created": 1797036269,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ]
+  },
+  {
+   "id": "gen-1797036269-cLGnMz5rjSAxw6L4MGIb",
+   "object": "chat.completion.chunk",
+   "created": 1797036269,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "service_tier": "default",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 449,
+    "completion_tokens": 243,
+    "total_tokens": 692,
+    "cost": 0.08,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.08,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0.08
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 243
+    }
+   }
+  }
+ ],
+ "texto": "[[A0]]\n[:] Vem cantar comigo, borboletinha!\n[[B1]]\n[:] A de abelha, zum, zum, zum\n[:] B de borboleta, voa assim\n[:] C de cachorro, au, au, au\n[:] D de dinossauro, grandão assim\n[:] E de elefante, tromba pra cima\n[:] F de foca, bate palminha\n[:] G de gato, miau, miau\n[[B2]]\n[:] H de hipopótamo, nada no lago\n[:] I de iguana, verdinha ao sol\n[:] J de joaninha, de pintinha preta\n[:] K de koala, abraça a árvore\n[:] L de leão, faz roar\n[:] M de macaco, pula, pula\n[:] N de ninho do passarinho\n[[B3]]\n[:] O de ovelha, mé, mé, mé\n[:] P de pato, quá, quá, quá\n[:] Q de queijo do ratinho\n[:] R de rato, rói, rói, rói\n[:] S de sapo, pula no lago\n[:] T de tartaruga, devagarinho\n[:] U de urso, abraço quentinho\n[[B4]]\n[:] V de vaca, muuu, muuu\n[:] W de waffle, docinho bom\n[:] X de xícara, chá com bolinho\n[:] Y de yoga, estica assim\n[:] Z de zebra, listradinha\n[[C5]]\n[:] Agora eu sei, agora eu sei\n[:] O ABC dos bichinhos!"
+}

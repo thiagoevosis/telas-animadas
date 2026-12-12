@@ -1,0 +1,48 @@
+Crie uma música infantil brasileira, cantada em português do Brasil, para uma menina de 2 a 4 anos aprender o alfabeto cantando junto.
+
+Estilo: canção infantil calma e alegre, de desenho animado, MUITO DEVAGAR. Andamento 72 BPM, tom de Dó maior, compasso 4/4. Instrumentos: caixinha de música, glockenspiel, ukulele e piano suave. Nada assustador, sem bateria.
+
+Voz: uma voz feminina doce e carinhosa, com jeito de criança, cantando bem devagar e com a pronúncia muito clara. Cada verso tem uma letra e um bichinho. Depois de cada verso faça uma pausa curta (um compasso só de instrumento) para a criança repetir. Cante o nome da letra em português do Brasil (á, bê, cê, dê, é, éfe, gê, agá, i, jota, cá, éle, ême, ene, ó, pê, quê, érre, ésse, tê, u, vê, dáblio, xis, ípsilon, zê), nunca em inglês. Cante exatamente a letra abaixo, sem pular nenhum verso.
+
+Letra:
+
+[Introdução]
+Vem cantar comigo, borboletinha!
+
+[Verso 1]
+A de abelha, zum, zum, zum
+B de borboleta, voa assim
+C de cachorro, au, au, au
+D de dinossauro, grandão assim
+E de elefante, tromba pra cima
+F de foca, bate palminha
+G de gato, miau, miau
+
+[Verso 2]
+H de hipopótamo, nada no lago
+I de iguana, verdinha ao sol
+J de joaninha, de pintinha preta
+K de koala, abraça a árvore
+L de leão, faz roar
+M de macaco, pula, pula
+N de ninho do passarinho
+
+[Verso 3]
+O de ovelha, mé, mé, mé
+P de pato, quá, quá, quá
+Q de queijo do ratinho
+R de rato, rói, rói, rói
+S de sapo, pula no lago
+T de tartaruga, devagarinho
+U de urso, abraço quentinho
+
+[Verso 4]
+V de vaca, muuu, muuu
+W de waffle, docinho bom
+X de xícara, chá com bolinho
+Y de yoga, estica assim
+Z de zebra, listradinha
+
+[Final]
+Agora eu sei, agora eu sei
+o ABC dos bichinhos!
