@@ -567,7 +567,11 @@ const V={v:null,on:true,
  init(){if(!window.speechSynthesis)return;const pick=()=>{const vs=speechSynthesis.getVoices().filter(v=>/^pt[-_]BR/i.test(v.lang));
    const sc=v=>(/premium/i.test(v.name)?4:0)+(/enhanced|aprimorad/i.test(v.name)?3:0)+(/luciana|francisca|fernanda|maria|google/i.test(v.name)?2:0)+(v.localService?1:0);
    vs.sort((a,b)=>sc(b)-sc(a));this.v=vs[0]||null};pick();speechSynthesis.onvoiceschanged=pick},
- say(t,rate){if(!this.on||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(this.v)u.voice=this.v;u.pitch=1.35;u.rate=rate||.95;speechSynthesis.speak(u)}catch(e){}}};
+ // a line recorded with Lili's voice (narracao/, see SAYS) plays from its file; the browser voice is only the fallback
+ say(t,rate){if(!this.on)return;const h=fala('L',t);
+  if(temFala(h)&&A.ctx){loadBuf('narracao/'+h+'.mp3').then(buf=>{if(!this.on)return;try{this.src&&this.src.stop()}catch(e){}const s=A.ctx.createBufferSource();s.buffer=buf;s.connect(A.out);s.start();this.src=s}).catch(()=>this.tts(t,rate));return}
+  this.tts(t,rate)},
+ tts(t,rate){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(this.v)u.voice=this.v;u.pitch=1.35;u.rate=rate||.95;speechSynthesis.speak(u)}catch(e){}}};
 
 /* ---------- músicas ---------- */
 const NAME={A:'á',B:'bê',C:'cê',D:'dê',E:'é',F:'éfi',G:'gê',H:'agá',I:'í',J:'jóta',K:'cá',L:'éle',M:'ême',N:'ene',O:'ó',P:'pê',Q:'quê',R:'érre',S:'ésse',T:'tê',U:'u',V:'vê',W:'dáblio',X:'xis',Y:'ípsilon',Z:'zê'};
@@ -694,15 +698,23 @@ let ST=null,ACT=[],TS=1,POSE=null,spd=SPEED;
 class Stop{}
 
 /* vozes: cada fala é gravada antes (tools/narrar.py) em narracao/<hash>.mp3; sem o arquivo, usa a voz do navegador */
-const VOZ={L:{id:'sandra',tom:1.12,vel:.47,pitch:1.35},Ld:{id:'sandra',tom:1.12,vel:.34,pitch:1.35},G:{id:'nando',tom:.86,vel:.45,pitch:.6},M:{id:'sandra',tom:1,vel:.48,pitch:1},P:{id:'sandra',tom:1.38,vel:.5,pitch:1.8},
- // animal sounds with a long vowel: recorded short, then stretched (est) without changing the pitch
- Gs:{id:'nando',tom:.86,vel:.45,pitch:.6,est:.68},Ms:{id:'sandra',tom:1.05,vel:.48,pitch:1,est:.72}};
+// recorded with the Voxtral voices (vx-f woman, vx-m man); tom raises or lowers the pitch, est > 1 speeds the speech up
+// (Voxtral speaks slowly), est < 1 stretches it; vel and pitch only matter for the browser voice fallback
+const VOZ={L:{id:'vx-f',tom:1.12,vel:.47,pitch:1.35,est:1.12},Ld:{id:'vx-f',tom:1.12,vel:.34,pitch:1.35,est:.95},G:{id:'vx-m',tom:.88,vel:.45,pitch:.6,est:1.08},M:{id:'vx-f',tom:1,vel:.48,pitch:1,est:1.1},P:{id:'vx-f',tom:1.35,vel:.5,pitch:1.8,est:1.1},
+ // animal sounds with a long vowel: stretched (est) without changing the pitch
+ Gs:{id:'vx-m',tom:.88,vel:.45,pitch:.6,est:.8},Ms:{id:'vx-f',tom:1.05,vel:.48,pitch:1,est:.85}};
 const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16).padStart(8,'0')};
 const vozKey=v=>{const o=VOZ[v];return`${o.id}/${o.tom}/${o.vel}`+(o.est?'/'+o.est:'')};
 const fala=(v,t)=>fnv(vozKey(v)+'|'+t);
 let NARR=null;
 fetch('narracao/index.json').then(r=>r.ok?r.json():null).then(j=>{NARR=j}).catch(()=>{});
 const temFala=h=>!!(NARR&&NARR.f&&NARR.f[h]);
+// every line Lili says outside the chapters (passeio, ABC, 1 2 3): tools/narrar.py records them with her voice
+const SAYS=()=>{const o=[...KISS,...B.map(b=>b.say),'Oi! Eu sou a Lili, a borboletinha! Vamos passear?','Muito bem! Você conhece todas as letras!',
+  'Muito bem! Agora vamos cantar de novo!',...SONGS.map(S=>'Vamos cantar: '+S.title+'!')];
+ for(const[L,ws]of ABC){o.push(NAME[L]+'!');for(const[w]of ws)o.push(`${NAME[L]} de ${w.toLowerCase()}!`)}
+ NUMW.forEach((w,j)=>{const n=j+1,ph=n===1?'Uma borboleta':n===2?'Duas borboletas':w+' borboletas';o.push(`${w[0].toUpperCase()+w.slice(1)}! ${ph}!`)});
+ return[...new Set(o.filter(Boolean))]};
 
 const wt=ms=>{const r=ST;return new Promise((ok,no)=>setTimeout(()=>r&&r.alive?ok():no(new Stop),ms*TS))};
 const pick=a=>a[((ST?ST.rnd():Math.random())*a.length)|0];

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lili na TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:'Baloo 2',system-ui,sans-serif}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#capa{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:3vh;background:linear-gradient(#78c6f5,#e8f7ff 70%,#8fd47f 70%,#4fae4a);text-align:center;transition:opacity .5s}
+#capa.fora{opacity:0;pointer-events:none}
+h1{font-size:clamp(48px,9vw,140px);line-height:1;font-weight:800;color:#fff;--o:#ff4f8b;text-shadow:0 7px 0 var(--o),5px 0 0 var(--o),-5px 0 0 var(--o),0 -5px 0 var(--o),4px 4px 0 var(--o),-4px 4px 0 var(--o),4px -4px 0 var(--o),-4px -4px 0 var(--o)}
+p{font-size:clamp(20px,2.6vw,38px);font-weight:800;color:#7a3cff;background:#fff;border-radius:999px;padding:.1em 1.1em}
+button{font:inherit;font-size:clamp(28px,4vw,60px);font-weight:800;color:#fff;background:#ff6fae;border:0;border-radius:999px;padding:.15em 1.4em;box-shadow:0 8px 0 #c2417f;cursor:pointer;outline:none}
+button:focus{transform:scale(1.06);box-shadow:0 8px 0 #c2417f,0 0 0 8px #fff}
+#lista{display:flex;flex-wrap:wrap;justify-content:center;gap:1vh 1vw;max-width:92vw}
+#lista button{font-size:clamp(14px,1.6vw,24px);padding:.2em .9em;background:#fff;color:#7a3cff;box-shadow:0 5px 0 rgba(58,29,92,.25)}
+#lista button:focus{box-shadow:0 5px 0 rgba(58,29,92,.25),0 0 0 6px #ff6fae}
+#aviso{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);background:rgba(58,29,92,.75);color:#fff;font-weight:800;font-size:clamp(16px,2vw,28px);padding:.3em 1.2em;border-radius:999px;opacity:0;transition:opacity .4s;pointer-events:none}
+#aviso.on{opacity:1}
+</style>
+</head>
+<body>
+<video id="v" playsinline preload="auto"></video>
+<div id="capa">
+  <h1>Lili na TV</h1>
+  <p>As historinhas da borboletinha, uma atrás da outra</p>
+  <button id="go" autofocus>▶ Assistir</button>
+  <div id="lista"></div>
+</div>
+<div id="aviso"></div>
+<script>
+// videos/lista.json: [{"t":"A fazendinha","f":"videos/cap-01.mp4"}, ...] played in order, forever
+const v=document.getElementById('v'),capa=document.getElementById('capa'),aviso=document.getElementById('aviso');
+let L=[],i=0,avT=0;
+const diz=t=>{aviso.textContent=t;aviso.classList.add('on');clearTimeout(avT);avT=setTimeout(()=>aviso.classList.remove('on'),3000)};
+function toca(k){i=(k+L.length)%L.length;v.src=L[i].f;v.play().catch(()=>{});diz(L[i].t);try{localStorage.liliTV=i}catch(e){}}
+function comeca(k){capa.classList.add('fora');const d=document.documentElement;try{(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{})}catch(e){}toca(k)}
+v.addEventListener('ended',()=>toca(i+1));
+v.addEventListener('error',()=>setTimeout(()=>toca(i+1),1500));
+document.getElementById('go').addEventListener('click',()=>comeca(+(localStorage.liliTV||0)));
+// TV remote: arrows skip, OK/Enter pauses, Back/Esc shows the list
+addEventListener('keydown',e=>{if(!capa.classList.contains('fora'))return;const k=e.key;
+ if(k==='ArrowRight'||k==='MediaTrackNext'){toca(i+1);e.preventDefault()}
+ else if(k==='ArrowLeft'||k==='MediaTrackPrevious'){toca(i-1);e.preventDefault()}
+ else if(k==='Enter'||k===' '||k==='MediaPlayPause'){v.paused?v.play():v.pause();diz(v.paused?'Pausado':L[i].t);e.preventDefault()}
+ else if(k==='Escape'||k==='Backspace'||k==='GoBack'){v.pause();capa.classList.remove('fora');document.getElementById('go').focus();e.preventDefault()}});
+v.addEventListener('click',()=>{v.paused?v.play():v.pause()});
+fetch('videos/lista.json').then(r=>r.json()).then(j=>{L=j;const l=document.getElementById('lista');
+ L.forEach((x,k)=>{const b=document.createElement('button');b.textContent=x.t;b.addEventListener('click',()=>comeca(k));l.append(b)})});
+</script>
+</body>
+</html>

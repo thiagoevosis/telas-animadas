@@ -1,0 +1,104 @@
+{
+ "amostras": [
+  {
+   "id": "gen-1797097572-lRZXufifoKGe37ZBV7C7",
+   "object": "chat.completion.chunk",
+   "created": 1797097572,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "<884 chars>",
+      "role": "assistant"
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797097572-lRZXufifoKGe37ZBV7C7",
+   "object": "chat.completion.chunk",
+   "created": 1797097572,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant",
+      "audio": {
+       "data": "<3472732 chars>"
+      }
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797097572-lRZXufifoKGe37ZBV7C7",
+   "object": "chat.completion.chunk",
+   "created": 1797097572,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ]
+  },
+  {
+   "id": "gen-1797097572-lRZXufifoKGe37ZBV7C7",
+   "object": "chat.completion.chunk",
+   "created": 1797097572,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "service_tier": "default",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 412,
+    "completion_tokens": 236,
+    "total_tokens": 648,
+    "cost": 0.08,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.08,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0.08
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 236
+    }
+   }
+  }
+ ],
+ "texto": "[[A0]]\n[:] Lá, lá, lá! Vem comigo pra fazendinha!\n[[B1]]\n[:] Na fazendinha da Lili\n[:] tem uma vaca, olha ali!\n[:] A vaca faz: muuu, muuu!\n[:] A vaca faz: muuu!\n[[C2]]\n[:] Vem, vem, vem passear,\n[:] na fazendinha vamos cantar!\n[:] Bate palminha, bate o pé,\n[:] quem mora aqui? Vem ver quem é!\n[[B3]]\n[:] Na fazendinha da Lili\n[:] tem um porquinho, olha ali!\n[:] O porquinho faz: oinc, oinc!\n[:] O porquinho faz: oinc!\n[[B4]]\n[:] Na fazendinha da Lili\n[:] tem a galinha, olha ali!\n[:] A galinha faz: có, có, có!\n[:] E o pintinho faz: piu, piu, piu!\n[[C5]]\n[:] Vem, vem, vem passear,\n[:] na fazendinha vamos cantar!\n[:] Bate palminha, bate o pé,\n[:] quem mora aqui? Vem ver quem é!\n[[B6]]\n[:] Na fazendinha da Lili\n[:] tem um cavalo, olha ali!\n[:] O cavalo faz: pocotó!\n[:] E a ovelha faz: méé, méé!\n[[D7]]\n[:] Muuu, oinc, có-có, piu-piu,\n[:] pocotó e méé!\n[:] Tchau, fazendinha! Tchau!"
+}
