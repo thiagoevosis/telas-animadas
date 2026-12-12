@@ -1,0 +1,104 @@
+{
+ "amostras": [
+  {
+   "id": "gen-1797034942-15JqeqWWj7lr9NW1kzt1",
+   "object": "chat.completion.chunk",
+   "created": 1797034942,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "<466 chars>",
+      "role": "assistant"
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797034942-15JqeqWWj7lr9NW1kzt1",
+   "object": "chat.completion.chunk",
+   "created": 1797034942,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant",
+      "audio": {
+       "data": "<2770560 chars>"
+      }
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797034942-15JqeqWWj7lr9NW1kzt1",
+   "object": "chat.completion.chunk",
+   "created": 1797034942,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ]
+  },
+  {
+   "id": "gen-1797034942-15JqeqWWj7lr9NW1kzt1",
+   "object": "chat.completion.chunk",
+   "created": 1797034942,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "service_tier": "default",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 282,
+    "completion_tokens": 125,
+    "total_tokens": 407,
+    "cost": 0.08,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.08,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0.08
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 125
+    }
+   }
+  }
+ ],
+ "texto": "[[A0]]\n[[B1]]\n[:] A, b, c, d, e, f, g\n[:] H, i, j, k, l, m, n\n[:] O, p, q, r, s, t, u\n[:] V, w, x, y, z\n[[C2]]\n[:] Já sei o a, b, c\n[:] Canta comigo você\n[:] A borboleta já aprendeu\n[:] E agora eu sei também\n[[D3]]\n[[E4]]\n[:] A, b, c, d, e, f, g\n[:] H, i, j, k, l, m, n\n[:] O, p, q, r, s, t, u\n[:] V, w, x, y, z\n[[C5]]\n[:] Já sei o a, b, c\n[:] Canta comigo você\n[:] A borboleta já aprendeu\n[:] E agora eu sei também\n[[F6]]\n[:] Já sei o a, b, c\n[:] Canta comigo você!"
+}

@@ -16,7 +16,7 @@ Tudo está em `index.html`: desenho em canvas, som pelo Web Audio e voz pela sí
 
 1. Escreva o pedido em `musicas/<nome>.txt` (estilo, voz e a letra).
 2. `python3 tools/gerar_musica.py musicas/<nome>.txt` gera o `.mp3` (Lyria 3 Pro, US$ 0,08 por música; `--clip` faz 30 s por US$ 0,04).
-3. `python3 tools/tempos_letra.py musicas/<nome>.mp3` descobre em que segundo começa cada verso (`.tempos.json`).
+3. Tempos de cada verso: `tools/palavras.sh musicas/<nome>.mp3` (Whisper local, tempo de cada palavra) é o mais confiável. A primeira palavra depois de um instrumental sai adiantada: confira esses pontos. O `tools/tempos_letra.py` (modelo pela OpenRouter) dá uma primeira ideia, mas vai atrasando ao longo da música. Os tempos finais ficam em `musicas/<nome>.tempos.json` e no `at:` da música.
 4. No `index.html`, a música ganha `audio:` e `at:` (os tempos), e o site toca a gravação com a letra acompanhando.
 
 A chave fica em `~/.config/openrouter/key`.
