@@ -240,7 +240,7 @@ function layerObjs(l,x0){
 }
 
 /* ---------- personagens ---------- */
-let cam=300,hero={x:0,y:0,ph:0,hop:0},friends=[],wild=[],parts=[],wildT=3,trailT=0;
+let cam=2300,hero={x:0,y:0,ph:0,hop:0},friends=[],wild=[],parts=[],wildT=3,trailT=0;
 const FF=Array.from({length:34},(_,i)=>({x:hash(i,9),y:.45+hash(i,10)*.5,p:hash(i,11)*7}));
 function slot(i){const row=i>>1;return[-(70+row*46),(i&1?-1:1)*(36+row*9)]}
 function setFriends(n){
@@ -306,7 +306,7 @@ const A={ctx:null,
  init(){if(this.ctx){this.ctx.resume();return}const c=this.ctx=new(window.AudioContext||window.webkitAudioContext)();
   this.out=c.createGain();this.out.gain.value=.9;this.bus=c.createGain();
   const d=c.createDelay(),fb=c.createGain(),wet=c.createGain();d.delayTime.value=.27;fb.gain.value=.28;wet.gain.value=.2;
-  this.bus.connect(this.out);this.bus.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(this.out);this.out.connect(c.destination)},
+  setTimeout(()=>SONGS.forEach(S=>S.audio&&loadBuf(S.audio).catch(()=>{})),0);this.bus.connect(this.out);this.bus.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(this.out);this.out.connect(c.destination)},
  tone(dest,f,t,dur,vol,type){const c=this.ctx,o=c.createOscillator(),n=c.createGain();o.type=type||'sine';o.frequency.value=f;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(vol,t+.008);n.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(n);n.connect(dest);o.start(t);o.stop(t+dur+.05)},
  bell(dest,f,t,vol){this.tone(dest,f,t,1.4,vol);this.tone(dest,f*2,t,.6,vol*.18);this.tone(dest,f*3,t,.35,vol*.2)},
  lead(dest,f,t,d,vol){const c=this.ctx,o=c.createOscillator(),o2=c.createOscillator(),n=c.createGain(),h=c.createGain(),lp=c.createBiquadFilter(),lfo=c.createOscillator(),lg=c.createGain();
@@ -360,7 +360,7 @@ const DN=[ln('A4 2,F4 1,A4 2,F4 1,G4 1,A4 1,Bb4 1,A4 2,G4 1','Dor- me, dor- me, 
  ln('D5 1,D5 1,D5 1,C5 1,A4 1,F4 1,G4 2,E4 1,R 3','as flo- res fe- cham os o- lhos','Bb F C C'),
  ln('D5 2,Bb4 1,A4 1,A4 1,C5 1,G4 3,F4 3','dor- me, que eu vou can- tar','Bb F C F')];
 const SONGS=[
- {title:'Borboleta colorida',bpm:112,lines:[ln(M1,'Bor- bo- le- ta co- lo- ri- da','C G'),ln(M2,'vo- a, vo- a no jar- dim','C G'),ln(M3,'pou- sa nu- ma flor bo- ni- ta','F C'),ln(M4,'e vem dan- çar pra mim','G C'),
+ {title:'Borboleta colorida',bpm:112,audio:'musicas/borboleta-colorida.mp3',at:[[5.4, 8.1, "Borboleta colorida"], [8.2, 11.2, "Voa, voa no jardim"], [11.6, 14.6, "Pousa numa flor bonita"], [14.8, 18.6, "E vem dançar pra mim"], [20.9, 23.9, "Bate as asas devagar"], [24.1, 27.0, "Dança, dança pelo ar"], [27.3, 30.2, "Bebe o mel do girassol"], [30.5, 35.5, "Vem comigo brincar"], [36.8, 39.6, "Borboleta colorida"], [39.8, 42.7, "Voa, voa no jardim"], [43.0, 46.1, "Pousa numa flor bonita"], [46.3, 50.4, "E vem dançar pra mim"], [65.4, 69.5, "Lá lá lá, borboletinha"], [69.8, 76.8, "Lá lá lá, vem dançar pra mim"]],lines:[ln(M1,'Bor- bo- le- ta co- lo- ri- da','C G'),ln(M2,'vo- a, vo- a no jar- dim','C G'),ln(M3,'pou- sa nu- ma flor bo- ni- ta','F C'),ln(M4,'e vem dan- çar pra mim','G C'),
   ln(M1,'Ba- te as a- sas de- va- gar','C G'),ln(M2,'dan- ça, dan- ça pe- lo ar','C G'),ln(M3,'be- be o mel do gi- ras- sol','F C'),ln(M4,'vem co- mi- go brin- car','G C')]},
  {title:'ABC da borboleta',bpm:92,abc:1,lines:[ln('G4 1,B4 1,D5 1,B4 1,C5 1,A4 1,F#4 2','A B C D E F G','G D'),ln('G4 1,B4 1,D5 1,G5 1,E5 1,C5 1,A4 2','H I J K L M N','G Am'),
   ln('B4 1,B4 1,A4 1,G4 1,A4 1,B4 1,A4 2','O P Q R S T U','G D'),ln('G4 1,B4 1,D5 1,E5 1,D5 3,R 1','V W X Y Z','G G'),
@@ -368,17 +368,28 @@ const SONGS=[
  {title:'Contando borboletas',bpm:100,lines:[...CN,...CN]},
  {title:'Dorme, borboletinha',bpm:76,soft:1,lines:[...DN,...DN]},
 ];
-let song=null;
+let song=null,playId=0;
+const BUF={};
+const loadBuf=u=>BUF[u]||(BUF[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>A.ctx.decodeAudioData(b,ok,no))).catch(e=>{delete BUF[u];throw e}));
 function playSong(S,done){
+ if(!S.audio)return playSynth(S,done);
+ const id=++playId;
+ loadBuf(S.audio).then(buf=>{if(id!==playId)return;
+  const c=A.ctx,t0=c.currentTime+.15,G=c.createGain(),src=c.createBufferSource(),toks=[];G.connect(A.out);src.buffer=buf;src.connect(G);src.start(t0);
+  S.at.forEach(([a,b,l],li)=>{const w=l.split(' '),st=(b-a)/w.length;w.forEach((x,j)=>toks.push({t:a+j*st,text:x,say:'',li}))});
+  song={S,G,src,t0,toks,i:0,end:t0+buf.duration+.3,li:-1,done,L:S.at.map(x=>x[2])};
+ }).catch(()=>{if(id===playId)playSynth(S,done)});
+}
+function playSynth(S,done){
  const c=A.ctx,beat=60/S.bpm,t0=c.currentTime+.4,G=c.createGain(),toks=[],vol=S.soft?.7:1;G.connect(A.bus);
  let t=0;
  S.lines.forEach((L,li)=>{let k=0,lt=0;
   for(const[n,b]of L.m){if(n!=='R'){toks.push({t:t+lt,d:b*beat,n,text:L.w[k],say:L.say[k]||'',li});k++}lt+=b*beat}
   const bar=lt/L.ch.length;L.ch.forEach((ch,i)=>accomp(G,t0+t+i*bar,bar,ch,beat,vol));t+=lt});
  for(const k of toks)A.lead(G,F(k.n),t0+k.t,k.d,.17*vol);
- song={S,G,t0,toks,i:0,end:t0+t+.8,li:-1,done};
+ song={S,G,t0,toks,i:0,end:t0+t+.8,li:-1,done,L:S.lines.map(l=>l.w.join(' ').replace(/- /g,''))};
 }
-function stopSong(){if(!song)return;const G=song.G;G.gain.setTargetAtTime(0,A.ctx.currentTime,.05);setTimeout(()=>G.disconnect(),800);song=null;lyr(false)}
+function stopSong(){playId++;if(!song)return;const G=song.G;if(song.src)try{song.src.stop(A.ctx.currentTime+.2)}catch(e){}G.gain.setTargetAtTime(0,A.ctx.currentTime,.05);setTimeout(()=>G.disconnect(),800);song=null;lyr(false)}
 function tickSong(){
  if(!song)return;const ct=A.ctx.currentTime;
  while(song&&song.i<song.toks.length&&ct>=song.t0+song.toks[song.i].t){onTok(song.toks[song.i],song.i);song.i++}
@@ -394,7 +405,7 @@ function onTok(k,i){
 function showLine(li){
  const l1=$('l1'),toks=song.toks;l1.textContent='';
  toks.forEach((k,i)=>{if(k.li!==li)return;const s=document.createElement('s');s.dataset.i=i;const w=k.text.replace(/-$/,'');s.textContent=w;l1.append(s);if(!k.text.endsWith('-'))l1.append(' ')});
- const nx=song.S.lines[li+1];$('l2').textContent=nx?nx.w.join(' ').replace(/- /g,''):'';lyr(true);
+ $('l2').textContent=song.L[li+1]||'';lyr(true);
 }
 const lyr=on=>$('lyr').classList.toggle('on',on);
 
