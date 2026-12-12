@@ -32,7 +32,7 @@ for (const f of ['capitulos.js', 'narracao', 'musicas']) symlinkSync(join(ROOT, 
 const port = 8800 + Math.floor(Math.random() * 150), cport = 9400 + Math.floor(Math.random() * 400);
 const srv = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: site, stdio: 'ignore' });
 const hash = what === 'abc' ? '' : `#cap=${what}`;
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--autoplay-policy=no-user-gesture-required',
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--mute-audio', '--autoplay-policy=no-user-gesture-required',
   `--remote-debugging-port=${cport}`, `--user-data-dir=${join(work, 'chrome')}`, `--window-size=${Wd},${Hd}`, '--force-device-scale-factor=1',
   '--hide-scrollbars', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', `http://127.0.0.1:${port}/index.html${hash}`], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -75,6 +75,7 @@ for (; ;) {
 }
 await call('Page.stopScreencast');
 const a64 = await ev('__rec.stop()');
+if (!a64) { console.error('o som não foi gravado'); done(1); }
 writeFileSync(join(work, 'audio.webm'), Buffer.from(a64, 'base64'));
 ws.close(); chrome.kill(); srv.kill();
 
@@ -94,5 +95,7 @@ const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-saf
   '-map', '0:v', '-map', '1:a', '-vf', `fps=30,scale=${Wd}:${Hd}:flags=lanczos,format=yuv420p`,
   '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-tune', 'animation', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
   '-af', 'aresample=async=1:first_pts=0', '-shortest', '-movflags', '+faststart', out], { stdio: 'inherit' });
-console.log(r.status === 0 ? `pronto: ${out} (${use.length} quadros, som +${offset}s)` : 'o ffmpeg falhou');
+const fps = use.length / ((use[use.length - 1].t - use[0].t) / 1000);
+console.log(r.status === 0 ? `pronto: ${out} (${use.length} quadros, ${fps.toFixed(1)} por segundo, som +${offset}s)` : 'o ffmpeg falhou');
+if (fps < 20) { console.error('poucos quadros por segundo: o Mac estava ocupado demais, grave de novo'); done(1); }
 done(r.status === 0 ? 0 : 1);
