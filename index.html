@@ -698,11 +698,11 @@ let ST=null,ACT=[],TS=1,POSE=null,spd=SPEED;
 class Stop{}
 
 /* vozes: cada fala é gravada antes (tools/narrar.py) em narracao/<hash>.mp3; sem o arquivo, usa a voz do navegador */
-// recorded with the Voxtral voices (vx-f woman, vx-m man); tom raises or lowers the pitch, est > 1 speeds the speech up
+// recorded with the Gemini voices through OpenRouter (tools/narrar.py); tom raises or lowers the pitch, est > 1 speeds the speech up
 // (Voxtral speaks slowly), est < 1 stretches it; vel and pitch only matter for the browser voice fallback
-const VOZ={L:{id:'vx-f',tom:1.12,vel:.47,pitch:1.35,est:1.12},Ld:{id:'vx-f',tom:1.12,vel:.34,pitch:1.35,est:.95},G:{id:'vx-m',tom:.88,vel:.45,pitch:.6,est:1.08},M:{id:'vx-f',tom:1,vel:.48,pitch:1,est:1.1},P:{id:'vx-f',tom:1.35,vel:.5,pitch:1.8,est:1.1},
- // animal sounds with a long vowel: stretched (est) without changing the pitch
- Gs:{id:'vx-m',tom:.88,vel:.45,pitch:.6,est:.8},Ms:{id:'vx-f',tom:1.05,vel:.48,pitch:1,est:.85}};
+const VOZ={L:{id:'gm-Leda',tom:1,vel:.5,pitch:1.35,est:1.08},Ld:{id:'gm-Leda',tom:1,vel:.4,pitch:1.35},G:{id:'gm-Charon',tom:1,vel:.5,pitch:.6},M:{id:'gm-Aoede',tom:1,vel:.5,pitch:1},P:{id:'gm-Zephyr',tom:1.2,vel:.5,pitch:1.8},
+ // Gemini voices (Google, commercial use allowed); tom raises the pitch, est > 1 speeds up without changing it
+ Gs:{id:'gm-Charon',tom:1,vel:.45,pitch:.6},Ms:{id:'gm-Aoede',tom:1,vel:.45,pitch:1}};
 const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16).padStart(8,'0')};
 const vozKey=v=>{const o=VOZ[v];return`${o.id}/${o.tom}/${o.vel}`+(o.est?'/'+o.est:'')};
 const fala=(v,t)=>fnv(vozKey(v)+'|'+t);

@@ -1,0 +1,104 @@
+{
+ "amostras": [
+  {
+   "id": "gen-1797210743-XJDt8itXgXZqVRQLWMoI",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "<695 chars>",
+      "role": "assistant"
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-XJDt8itXgXZqVRQLWMoI",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant",
+      "audio": {
+       "data": "<3950880 chars>"
+      }
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-XJDt8itXgXZqVRQLWMoI",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-XJDt8itXgXZqVRQLWMoI",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "service_tier": "default",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 373,
+    "completion_tokens": 183,
+    "total_tokens": 556,
+    "cost": 0.08,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.08,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0.08
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 183
+    }
+   }
+  }
+ ],
+ "texto": "[[A0]]\n[:] Lá, lá, lá! Vem pro jardim!\n[[B1]]\n[:] No jardim das cores\n[:] Tem flor de todo jeito!\n[:] Vermelha, amarela,\n[:] Azul e rosa, que perfeito!\n[[C2]]\n[:] Flor vermelha, olha ali,\n[:] Flor amarela, bem aqui!\n[:] Flor azul, que beleza,\n[:] E a rosa, que lindeza!\n[[C3]]\n[:] A abelha voa, voa,\n[:] Zum, zum, zum, de flor em flor!\n[:] A joaninha passeia\n[:] Na folhinha, com amor!\n[[B4]]\n[:] No jardim das cores\n[:] Tem flor de todo jeito!\n[:] Vermelha, amarela,\n[:] Azul e rosa, que perfeito!\n[[C5]]\n[:] O caracol vai devagar,\n[:] Leva a casinha a passear!\n[:] Borboletas, uma, duas, três,\n[:] Quatro, cinco, de uma vez!\n[[D6]]\n[:] Vermelha, amarela, azul e rosa,\n[:] Tchau, jardim! Tchau!"
+}

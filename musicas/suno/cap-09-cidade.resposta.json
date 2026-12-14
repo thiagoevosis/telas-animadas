@@ -1,0 +1,104 @@
+{
+ "amostras": [
+  {
+   "id": "gen-1797210743-fubUT9uCKl1UA6eZ7iW0",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "<756 chars>",
+      "role": "assistant"
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-fubUT9uCKl1UA6eZ7iW0",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant",
+      "audio": {
+       "data": "<3512856 chars>"
+      }
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-fubUT9uCKl1UA6eZ7iW0",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-fubUT9uCKl1UA6eZ7iW0",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "service_tier": "default",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 391,
+    "completion_tokens": 199,
+    "total_tokens": 590,
+    "cost": 0.08,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.08,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0.08
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 199
+    }
+   }
+  }
+ ],
+ "texto": "[[A0]]\n[:] Bi-bi! Fom-fom! Vamos passear!\n[[B1]]\n[:] Bi-bi, fom-fom, lá vai a cidade,\n[:] Quanta coisa, que felicidade!\n[:] Para no vermelho, anda no verde,\n[:] Bi-bi, fom-fom, vem com a gente!\n[[C2]]\n[:] O carrinho faz bi-bi,\n[:] Corre, corre por aqui!\n[:] O ônibus é grandão,\n[:] Fom-fom, leva um montão!\n[[C3]]\n[:] O bombeiro é corajoso,\n[:] Ajuda todo mundo, uón, uón!\n[:] A bicicleta faz trim, trim,\n[:] Pedalando bem assim!\n[[B4]]\n[:] Bi-bi, fom-fom, lá vai a cidade,\n[:] Quanta coisa, que felicidade!\n[:] Para no vermelho, anda no verde,\n[:] Bi-bi, fom-fom, vem com a gente!\n[[C5]]\n[:] O cachorro faz au, au,\n[:] Abana o rabinho, que legal!\n[:] Carrinhos na rua, um, dois, três,\n[:] Quatro! Conta outra vez!\n[[D6]]\n[:] Bi-bi! Fom-fom! Tchau, cidade!"
+}

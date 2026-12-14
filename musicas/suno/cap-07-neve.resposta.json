@@ -1,0 +1,104 @@
+{
+ "amostras": [
+  {
+   "id": "gen-1797210743-bwy9VZ4jw4LqlXlIg1wH",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "<861 chars>",
+      "role": "assistant"
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-bwy9VZ4jw4LqlXlIg1wH",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant",
+      "audio": {
+       "data": "<4852836 chars>"
+      }
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-bwy9VZ4jw4LqlXlIg1wH",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-bwy9VZ4jw4LqlXlIg1wH",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "service_tier": "default",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 388,
+    "completion_tokens": 226,
+    "total_tokens": 614,
+    "cost": 0.08,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.08,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0.08
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 226
+    }
+   }
+  }
+ ],
+ "texto": "[[A0]]\n[0.0:] Brrr! Brrr! Que frio!\n[[B1]]\n[10.0:] Brrr, que frio, que frio faz!\n[15.0:] A neve cai, branquinha, devagar!\n[20.0:] Brrr, que frio, vem me abraçar,\n[25.0:] Na terra da neve vamos brincar!\n[[C2]]\n[30.0:] O pinguim anda assim,\n[35.0:] Balançando, pra lá e pra cá!\n[40.0:] O urso polar é branquinho,\n[45.0:] Branquinho igual à neve, olha lá!\n[[C3]]\n[50.0:] A foca bate palminha,\n[55.0:] Clap, clap, clap, clap!\n[60.0:] Bate palminha também,\n[65.0:] Clap, clap, clap, clap!\n[[D4]]\n[[B5]]\n[90.0:] Brrr, que frio, que frio faz!\n[95.0:] A neve cai, branquinha, devagar!\n[100.0:] Brrr, que frio, vem me abraçar,\n[105.0:] Na terra da neve vamos brincar!\n[[C6]]\n[110.0:] O boneco de neve\n[115.0:] Tem nariz de cenoura!\n[120.0:] A neve é fria, brrr!\n[125.0:] O sol é quentinho, que bom!\n[[E7]]\n[130.0:] Pinguim, foca, urso polar,\n[140.0:] Tchau, neve! Tchau!"
+}

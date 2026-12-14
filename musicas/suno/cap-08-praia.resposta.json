@@ -1,0 +1,104 @@
+{
+ "amostras": [
+  {
+   "id": "gen-1797210743-HfKHtT1hCDguDn2tblF4",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "<722 chars>",
+      "role": "assistant"
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-HfKHtT1hCDguDn2tblF4",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant",
+      "audio": {
+       "data": "<3417564 chars>"
+      }
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-HfKHtT1hCDguDn2tblF4",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-HfKHtT1hCDguDn2tblF4",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "service_tier": "default",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 384,
+    "completion_tokens": 191,
+    "total_tokens": 575,
+    "cost": 0.08,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.08,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0.08
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 191
+    }
+   }
+  }
+ ],
+ "texto": "[[A0]]\n[:] Bom dia, sol! Vamos pra praia!\n[[B1]]\n[:] Um dia na praia, que alegria!\n[:] O sol amarelo brilha o dia!\n[:] Areia, conchinha, ondinha do mar,\n[:] Vem comigo, vamos brincar!\n[[C2]]\n[:] O caranguejo anda de ladinho,\n[:] Pra lá, pra cá, de pouquinho!\n[:] A tartaruguinha vai devagar\n[:] Pra nadar no mar!\n[[C3]]\n[:] Conchinhas na areia,\n[:] Uma, duas, três,\n[:] Quatro, cinco conchinhas,\n[:] Conta mais uma vez!\n[[B4]]\n[:] Um dia na praia, que alegria!\n[:] O sol amarelo brilha o dia!\n[:] Areia, conchinha, ondinha do mar,\n[:] Vem comigo, vamos brincar!\n[[C5]]\n[:] Balão vermelho, balão verde,\n[:] Balão amarelo a voar!\n[:] Sobe, sobe, lá no céu,\n[:] Tchau, balão! Vai passear!\n[[D6]]\n[:] Tchau, praia! Tchau, sol!"
+}

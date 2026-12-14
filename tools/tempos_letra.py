@@ -18,7 +18,7 @@ def api_key():
 
 mp3 = Path(sys.argv[1])
 resp = json.loads(mp3.with_suffix(".resposta.json").read_text())
-lines = [l[3:].strip() for l in resp["texto"].splitlines() if l.startswith("[:]")]
+lines = [re.sub(r"^\[[\d.]*:\]", "", l).strip() for l in resp["texto"].splitlines() if re.match(r"^\[[\d.]*:\]", l)]
 prompt = (
     "Esta é uma música infantil cantada em português. Para cada verso abaixo, na ordem, diga o segundo exato "
     "em que a voz começa a cantar a primeira palavra e o segundo em que termina a última palavra. "
@@ -34,7 +34,7 @@ req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", da
 with urllib.request.urlopen(req, timeout=300) as r:
     txt = json.loads(r.read())["choices"][0]["message"]["content"]
 arr = json.loads(re.search(r"\[.*\]", txt, re.S).group(0))
-out = [{"t": float(a["ini"]), "f": float(a["fim"]), "l": lines[int(a["i"])]} for a in arr]
+out = [{"t": float(a["ini"]), "f": float(a["fim"]), "l": lines[int(a["i"])]} for a in arr if 0 <= int(a["i"]) < len(lines)]
 mp3.with_suffix(".tempos.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
 for o in out:
     print(f'{o["t"]:6.1f} {o["f"]:6.1f}  {o["l"]}')

@@ -1,0 +1,104 @@
+{
+ "amostras": [
+  {
+   "id": "gen-1797210743-yAcRETsVAU3gPt7EZfQp",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "<886 chars>",
+      "role": "assistant"
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-yAcRETsVAU3gPt7EZfQp",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant",
+      "audio": {
+       "data": "<3749424 chars>"
+      }
+     },
+     "finish_reason": null,
+     "native_finish_reason": null
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-yAcRETsVAU3gPt7EZfQp",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ]
+  },
+  {
+   "id": "gen-1797210743-yAcRETsVAU3gPt7EZfQp",
+   "object": "chat.completion.chunk",
+   "created": 1797210743,
+   "model": "google/lyria-3-pro-preview",
+   "provider": "Google AI Studio",
+   "service_tier": "default",
+   "choices": [
+    {
+     "index": 0,
+     "delta": {
+      "content": "",
+      "role": "assistant"
+     },
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 388,
+    "completion_tokens": 234,
+    "total_tokens": 622,
+    "cost": 0.08,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.08,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0.08
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 234
+    }
+   }
+  }
+ ],
+ "texto": "[[A0]]\n[:] Vem, vem, vem! Vamos pro safari!\n[[B1]]\n[:] No safari da Lili\n[:] Tem bicho grande e pequenininho!\n[:] Olha lá, olha aqui,\n[:] Vem ver comigo, devagarinho!\n[[C2]]\n[:] O leão tem juba bonita,\n[:] Ele faz: grrraau, grrraau!\n[:] O elefante é grandão,\n[:] Tem uma tromba, fuuu, fuuu!\n[[C3]]\n[:] O ratinho é pequenininho,\n[:] Pequenininho, pequenininho!\n[:] A girafa é alta, alta,\n[:] Come as folhas lá no alto!\n[[B4]]\n[:] No safari da Lili\n[:] Tem bicho grande e pequenininho!\n[:] Olha lá, olha aqui,\n[:] Vem ver comigo, devagarinho!\n[[D5]]\n[[C6]]\n[:] O macaco dança, dança,\n[:] Uh, uh, ah, ah, que festança!\n[:] A zebra tem listras,\n[:] Listras pretas e branquinhas!\n[[B7]]\n[:] No safari da Lili\n[:] Tem bicho grande e pequenininho!\n[:] Olha lá, olha aqui,\n[:] Vem ver comigo, devagarinho!\n[[D8]]\n[[E9]]\n[:] Grande, pequeno, alto e baixinho,\n[:] Tchau, safari! Tchau, bichinhos!"
+}
