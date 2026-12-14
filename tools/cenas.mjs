@@ -24,6 +24,8 @@ await new Promise(r => ws.addEventListener('open', r));
 let id = 0; const wait = new Map();
 ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (wait.has(m.id)) { wait.get(m.id)(m.result); wait.delete(m.id); } });
 const call = (method, params = {}) => new Promise(r => { wait.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+// headless Chrome's window leaves less than 720 px for the page: pin the page to exactly 1280x720
+await call('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
 const t0 = Date.now();
 for (const t of times.map(Number).sort((a, b) => a - b)) {
   await sleep(Math.max(0, t - (Date.now() - t0)));

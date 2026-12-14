@@ -57,6 +57,7 @@ const call = (method, params = {}) => new Promise(r => { wait.set(++id, r); ws.s
 const ev = async (x, g = false) => { const r = await call('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true, userGesture: g }); return r.result ? r.result.value : undefined; };
 
 await sleep(3000); // fonts and the first frames
+await ev('window.__emoOK'); // every Noto figure loaded before the first frame
 await call('Page.enable');
 await call('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: Wd, maxHeight: Hd, everyNthFrame: 1 });
 await sleep(300);
