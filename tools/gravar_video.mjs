@@ -67,13 +67,20 @@ const audio0 = await ev('__rec.audio()');
 console.log(`gravando ${what}...`);
 
 const limit = Date.now() + (+process.env.MAXS || 20 * 60) * 1000; // MAXS=<seconds> cuts a test recording short
+let seen = 0, still = 0, restarts = 0;
 for (; ;) {
   await sleep(1000);
   if (Date.now() > limit) { console.error('chegou no tempo máximo: parando'); break; }
+  // the screencast sometimes stops sending frames for good (14/12/2026: chapters cut at 1-2 minutes): restart it
+  if (shots.length === seen) { if (++still >= 2) { restarts++; still = 0; await call('Page.stopScreencast');
+    await call('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: Wd, maxHeight: Hd, everyNthFrame: 1 }); } }
+  else { seen = shots.length; still = 0; }
   if (what === 'abc') { if ((await ev('__rec.abc()')) > 26) { await sleep(1500); break; } }
   else { const s = await ev('__rec.st()'); if (s && s.done) { await sleep(7000); break; } }
 }
+const wall = Date.now() - t0;
 await call('Page.stopScreencast');
+if (restarts) console.log(`a captura parou e foi religada ${restarts} vez(es)`);
 const a64 = await ev('__rec.stop()');
 if (!a64) { console.error('o som não foi gravado'); done(1); }
 writeFileSync(join(work, 'audio.webm'), Buffer.from(a64, 'base64'));
@@ -97,5 +104,7 @@ const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-saf
   '-af', 'aresample=async=1:first_pts=0', '-shortest', '-movflags', '+faststart', out], { stdio: 'inherit' });
 const fps = use.length / ((use[use.length - 1].t - use[0].t) / 1000);
 console.log(r.status === 0 ? `pronto: ${out} (${use.length} quadros, ${fps.toFixed(1)} por segundo, som +${offset}s)` : 'o ffmpeg falhou');
+const span = use[use.length - 1].t - use[0].t;
+if (span < wall * 0.97) { console.error(`as imagens cobrem só ${(span / 1000).toFixed(0)} de ${(wall / 1000).toFixed(0)} segundos: grave de novo`); done(1); }
 if (fps < 20) { console.error('poucos quadros por segundo: o Mac estava ocupado demais, grave de novo'); done(1); }
 done(r.status === 0 ? 0 : 1);
